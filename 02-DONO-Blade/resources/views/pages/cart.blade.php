@@ -1,0 +1,149 @@
+{-- DONO frontend-only Laravel Blade conversion: cart.html --}
+@extends('layouts.app')
+
+@section('title', 'Shopping Cart | DONO')
+@section('body_class', 'dono-customer-theme')
+
+@section('head')
+<link rel="stylesheet" href="/assets/css/cart.css?v=3">
+<link rel="stylesheet" href="/assets/css/customer-shell.css">
+<link rel="stylesheet" href="/assets/css/customer-theme.css">
+
+<link rel="stylesheet" href="/assets/css/customer-product-reference.css"><link rel="stylesheet" href="/assets/css/dono-customer-ux.css">
+<link rel="stylesheet" href="/assets/css/dono-brand-unified.css">
+@endsection
+
+@section('content')
+<main class="cart-page">
+
+        <!-- Page Header -->
+        <header class="cart-header">
+            <h1>Shopping Cart</h1>
+            <p>Review your gifts before checkout.</p>
+        </header>
+
+        <section class="cart-content">
+
+            <!-- Cart Products -->
+            <div class="cart-items">
+
+                <h2 id="cart-count">Your Items (0)</h2>
+
+                <button type="button" id="restore-products-btn" hidden>
+                    Restore Original Products
+                </button>
+
+                <div class="undo-message" id="cart-undo" hidden>
+                    <span>Product removed from your cart.</span>
+                    <button type="button" id="cart-undo-btn">
+                        Undo
+                    </button>
+                </div>
+
+                <div id="cart-products"></div>
+                <section class="dono-cart-gift-options" id="dono-cart-gift-options" aria-labelledby="dono-gift-heading">
+                  <div class="dono-gift-heading"><span class="eyebrow">MAKE IT PERSONAL</span><h2 id="dono-gift-heading">Gift delivery & wrapping</h2><p>Customize your order here before secure checkout.</p></div>
+                  <form id="dono-gift-form">
+                    <label class="dono-gift-toggle"><input type="checkbox" id="dono-send-gift"> Send this order as a gift</label>
+                    <div id="dono-recipient-fields" hidden>
+                      <div class="dono-gift-fields"><label>Recipient name <input id="dono-recipient-name" type="text" maxlength="100" autocomplete="name"></label>
+                        <label>Recipient phone <input id="dono-recipient-phone" type="tel" maxlength="20" autocomplete="tel"></label></div>
+                      <label>Delivery address <textarea id="dono-recipient-address" rows="2" maxlength="255"></textarea></label>
+                      <label>Personal gift message <textarea id="dono-gift-message" rows="3" maxlength="2000"></textarea></label>
+                      <label class="dono-gift-toggle"><input type="checkbox" id="dono-hide-price" checked> Hide prices from the recipient</label>
+                    </div>
+                    <fieldset class="dono-wrapping-fieldset"><legend>Gift wrapping add-on</legend>
+                      <label class="dono-wrapping-choice"><input type="radio" name="dono-wrapping" value="Basic Wrapping" checked><span><strong>Basic Wrapping</strong><small>Included · Free</small></span></label>
+                      <label class="dono-wrapping-choice"><input type="radio" name="dono-wrapping" value="Premium Wrapping"><span><strong>Premium Wrapping</strong><small>+3.00 USD per order</small></span></label>
+                    </fieldset>
+                    <div class="dono-gift-controls"><button type="submit" id="dono-gift-save">Save Gift Options</button><span id="dono-gift-save-state" role="status" aria-live="polite"></span></div>
+                  </form>
+                </section>
+
+                <!-- Empty Cart -->
+                <div class="empty-cart" id="empty-cart" hidden>
+                    <h3>Your cart is empty!</h3>
+                    <p>Looks like you haven't added any gifts yet.</p>
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <aside class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">0.00 USD</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="cart-shipping">0.00 USD</span>
+                </div>
+
+                <div class="summary-row" id="wrapping-row" hidden>
+                    <span>Gift Wrapping</span>
+                    <span id="cart-wrapping">0.00 USD</span>
+                </div>
+                <div class="dono-gift-summary" id="cart-gift-summary" hidden aria-live="polite"></div>
+
+                <hr>
+
+                <!-- Coupon Section -->
+                <div class="coupon-section">
+
+                    <label for="coupon-code">
+                        Promo Code
+                    </label>
+
+                    <div class="coupon-form">
+
+                        <input
+                            type="text"
+                            id="coupon-code"
+                            placeholder="Enter your code"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="apply-coupon-btn">
+                            Apply
+                        </button>
+
+                    </div>
+
+                    <p id="coupon-message" aria-live="polite"></p>
+
+                </div>
+
+                <!-- Discount -->
+                <div class="summary-row" id="discount-row" hidden>
+                    <span>Discount</span>
+                    <span id="cart-discount">0.00 USD</span>
+                </div>
+
+                <hr>
+
+                <!-- Total -->
+                <div class="summary-row summary-total">
+                    <span>Final Total</span>
+                    <span id="cart-total">0.00 USD</span>
+                </div>
+
+                <button type="button" class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+
+                <p class="summary-note">
+                    Coupon discounts and shipping are included in the total shown above.
+                </p>
+
+            </aside>
+
+        </section>
+
+    </main>
+@endsection

@@ -1,0 +1,17 @@
+{-- DONO frontend-only Laravel Blade conversion: profile.html --}
+@extends('layouts.app')
+
+@section('title', 'Your profile | DONO')
+@section('body_class', 'dono-customer-theme')
+
+@section('head')
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/customer-shell.css"><link rel="stylesheet" href="/assets/css/profile.css"><link rel="stylesheet" href="/assets/css/customer-product-reference.css"><link rel="stylesheet" href="/assets/css/dono-customer-ux.css">
+<link rel="stylesheet" href="/assets/css/dono-brand-unified.css">
+@endsection
+
+@section('content')
+<main class="profile-main"><section class="profile-hero"><span>✳ WELCOME TO YOUR LITTLE CORNER OF DONO</span><div class="profile-heading"><h1>It's <i>all you.</i></h1><div class="profile-avatar" id="profile-avatar" aria-hidden="true">☺</div></div><p>Your details, your favorite things, your gift-giving era.</p></section>
+<div class="profile-layout"><section class="profile-panel"><h2>Personal details <span>01</span></h2><p>Keep your details fresh so your gifts land in the right hands.</p><form id="profile-form"><label>Full name<input id="profile-name" type="text" maxlength="100" required autocomplete="name"></label><label>Email<input id="profile-email" type="email" maxlength="150" required autocomplete="email"></label><label>Phone<input id="profile-phone" type="tel" maxlength="20" autocomplete="tel"></label><label>Delivery address<textarea id="profile-address" rows="3" autocomplete="street-address"></textarea></label><label>Current password <small>(required only when changing email)</small><input id="profile-current-password" type="password" autocomplete="current-password"></label><button type="submit">Save my details ↗</button></form></section>
+<div class="profile-column"><section class="profile-panel"><h2>Account security <span>02</span></h2><p>Change your password securely.</p><form id="password-form"><label>Current password<input type="password" id="security-old" required autocomplete="current-password"></label><label>New password <small>8+ characters</small><input type="password" id="security-new" minlength="8" required autocomplete="new-password"></label><button type="submit">Update password ↗</button></form></section><section class="profile-panel profile-shortcuts"><h2>Your DONO universe <span>03</span></h2><a href="my-orders.html">My orders <b>↗</b></a><a href="wishlist.html">My wishlist <b>↗</b></a><a href="cart.html">My gift bag <b>↗</b></a><p>Payments are securely processed by Stripe. DONO never stores your full card number or CVV. Saved cards are not yet available.</p></section></div></div><p id="profile-message" role="status" aria-live="polite"></p></main>
+@endsection
